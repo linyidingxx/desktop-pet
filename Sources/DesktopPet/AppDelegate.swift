@@ -54,7 +54,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         reminders.onFire = { [weak self] kind in
             self?.presentReminder(kind)
         }
-        reminders.start()
+        // 演示模式只按脚本弹提醒，避免真实定时提醒乱入
+        if ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] != "1" {
+            reminders.start()
+        }
 
         interaction = InteractionController(petView: petView, petPanel: petPanel, store: store)
 
@@ -138,13 +141,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.actionRing.hide(reason: "demo")
                 self.interaction.perform(.walk)
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5.5) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6.1) { [weak self] in
                 self?.interaction.perform(.stretch)
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 7.4) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8.7) { [weak self] in
                 self?.interaction.perform(.jump)
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 9.2) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 11.0) { [weak self] in
                 self?.presentReminder(.drink)
             }
         }
