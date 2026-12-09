@@ -1,0 +1,9 @@
+.build/
+dist/
+*.bak
+.DS_Store
+config.json
+# 用户自备的素材（版权内容不进仓库）
+Assets/ganyu/*
+!Assets/ganyu/README.md
+!Assets/ganyu/.gitkeep
