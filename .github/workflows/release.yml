@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and package
+        run: ./build.sh
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent dist/DesktopPet.app DesktopPet-macOS.zip
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: DesktopPet-macOS.zip
+          generate_release_notes: true
+          body: |
+            macOS 14+ · ad-hoc signed.
+
+            After downloading, right-click `DesktopPet.app` → Open (or run
+            `xattr -dr com.apple.quarantine DesktopPet.app`) the first time.
+            The app ships without character artwork; place your own images in
+            `~/Library/Application Support/DesktopPet/Assets/ganyu/`.

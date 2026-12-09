@@ -1,5 +1,11 @@
 # DesktopPet
 
+[![build](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-lightgrey)
+
+[English](README.en.md) | 中文
+
 macOS 桌面宠物（形象可自定义）。
 
 ![演示：右键唤出动作菜单、播放动作、弹出喝水提醒](docs/demo.gif)
@@ -106,6 +112,7 @@ swift Tools/make_sprites.swift ~/Downloads/walk.gif \
 - 顶部演示 GIF 中出现的《原神》角色「甘雨」立绘版权归 © HoYoverse 所有，仅用于展示软件的实际效果，不作商业用途。
 - 源码仓库不包含游戏素材文件；运行所需的立绘请自行准备并放在本机素材目录（见「放置你的宠物素材」）。
 - 自备素材也请仅限个人本地使用，不要随应用对外分发。
+- MIT 许可证只覆盖项目源代码，不覆盖演示中的角色形象。
 - 如版权方认为存在不妥使用，请通过 issue 联系，会立即移除相关图片。
 
 ## 时间与天气提醒
@@ -126,7 +133,7 @@ swift Tools/make_sprites.swift ~/Downloads/walk.gif \
 - 快速测试提醒：`DESKTOP_PET_FAST_REMINDERS=1 swift run DesktopPet`（喝水 8 秒 / 久坐 20 秒）
 - 打日志：`swift run DesktopPet 2>&1 | tee /tmp/dp.log`，或 `log show --last 2m --info --predicate 'subsystem == "com.bayashi.desktop-pet"'`
 - 测试钩子（环境变量）：`DESKTOP_PET_OPEN_SETTINGS=1` 自动开设置；`DESKTOP_PET_TEST_SPEECH=1` 自动弹一句台词；
-  `DESKTOP_PET_TEST_RING=1` 自动打开环形菜单；
+  `DESKTOP_PET_TEST_RING=1` 自动打开动作菜单；
   `DESKTOP_PET_TEST_ACTION=cry|jump|walk|stretch` 触发对应动作；
   `DESKTOP_PET_ASSETS_DIR=<目录>` 临时指定素材目录（演示/测试用，不会读到本机自备素材）；
   `DESKTOP_PET_TEST_DEMO=1` 自动播放演示序列（菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒），配合上面的素材目录可录出演示 GIF

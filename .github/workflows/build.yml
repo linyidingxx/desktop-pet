@@ -1,0 +1,25 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Build and package
+        run: ./build.sh
+
+      - name: Ensure no user artwork is bundled
+        run: |
+          if find dist/DesktopPet.app/Contents/Resources/Assets -type f \( -name '*.png' -o -name '*.gif' -o -name '*.jpg' \) | grep -q .; then
+            echo "Unexpected image assets in app bundle"
+            exit 1
+          fi
