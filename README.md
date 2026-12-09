@@ -140,6 +140,7 @@ swift Tools/make_sprites.swift ~/Downloads/walk.gif \
   `DESKTOP_PET_TEST_RING=1` 自动打开动作菜单；
   `DESKTOP_PET_TEST_ACTION=cry|jump|walk|stretch` 触发对应动作；
   `DESKTOP_PET_ASSETS_DIR=<目录>` 临时指定素材目录（演示/测试用，不会读到本机自备素材）；
-  `DESKTOP_PET_TEST_DEMO=1` 自动播放演示序列（菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒），配合上面的素材目录可录出演示 GIF
+  `DESKTOP_PET_TEST_DEMO=1` 自动播放演示序列（菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒）；
+  `DESKTOP_PET_TEST_DEMO=2` 为宣传视频序列（先喝水提醒，再播放动作），配合上面的素材目录可录制演示素材
 - 退出：`pkill -f DesktopPet`
 - 打包：`./build.sh` → `dist/DesktopPet.app`（已 ad-hoc 签名，可直接双击）

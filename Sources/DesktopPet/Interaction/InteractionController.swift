@@ -20,7 +20,7 @@ final class InteractionController: NSObject {
     private let forceSad = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_SAD"] == "1"
     private let forceSpeech = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_SPEECH"] == "1"
     /// 录屏演示模式：不弹台词气泡，也不触发自发台词 / 冷落计时，画面更干净
-    private let demoMode = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] == "1"
+    private let demoMode = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] != nil
 
     // MARK: - 台词库（全部取自《原神》甘雨官方角色语音）
 

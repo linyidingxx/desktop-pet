@@ -155,6 +155,7 @@ Configuration lives in `~/Library/Application Support/DesktopPet/config.json`
   `DESKTOP_PET_TEST_SPEECH=1` shows a line; `DESKTOP_PET_TEST_RING=1` opens the action menu;
   `DESKTOP_PET_TEST_ACTION=cry|jump|walk|stretch` triggers an action;
   `DESKTOP_PET_ASSETS_DIR=<dir>` uses a separate assets directory (for demos/tests);
-  `DESKTOP_PET_TEST_DEMO=1` plays the demo sequence (menu → walk → stretch → jump → drink reminder)
+  `DESKTOP_PET_TEST_DEMO=1` plays the demo sequence (menu → walk → stretch → jump → drink reminder);
+  `DESKTOP_PET_TEST_DEMO=2` is the promo-video sequence (drink reminder first, then actions)
 - Quit: `pkill -f DesktopPet`
 - Package: `./build.sh` → `dist/DesktopPet.app` (ad-hoc signed; double-click to run)

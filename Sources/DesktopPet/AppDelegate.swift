@@ -55,7 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.presentReminder(kind)
         }
         // 演示模式只按脚本弹提醒，避免真实定时提醒乱入
-        if ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] != "1" {
+        if ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] == nil {
             reminders.start()
         }
 
@@ -120,7 +120,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.actionRing.show(centeredOn: self.petPanel.frame)
             }
         }
-        if env["DESKTOP_PET_TEST_DEMO"] == "1" {
+        let demoMode = env["DESKTOP_PET_TEST_DEMO"]
+        if demoMode == "1" || demoMode == "2" {
             // 演示时挪到右侧留出菜单空间（只改这一次的窗口位置，不写入保存位置）
             let screen = ScreenGeometry.screen(containing: NSPoint(
                 x: petPanel.frame.midX, y: petPanel.frame.midY
@@ -130,8 +131,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 x: screen.visibleFrame.maxX - size.width - 110,
                 y: screen.visibleFrame.minY + 320
             ))
-
-            // 录制演示 GIF 用的自动序列：菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒
+        }
+        if demoMode == "1" {
+            // GIF 演示序列：菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
                 guard let self else { return }
                 self.actionRing.show(centeredOn: self.petPanel.frame)
@@ -149,6 +151,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 11.0) { [weak self] in
                 self?.presentReminder(.drink)
+            }
+        }
+        if demoMode == "2" {
+            // 宣传视频序列：喝水提醒 → 菜单 → 走两步 → 伸懒腰 → 跳一跳
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) { [weak self] in
+                self?.presentReminder(.drink)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6.6) { [weak self] in
+                self?.bubble.close()
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 7.2) { [weak self] in
+                guard let self else { return }
+                self.actionRing.show(centeredOn: self.petPanel.frame)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 9.4) { [weak self] in
+                guard let self else { return }
+                self.actionRing.hide(reason: "demo")
+                self.interaction.perform(.walk)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 11.6) { [weak self] in
+                self?.interaction.perform(.stretch)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 13.6) { [weak self] in
+                self?.interaction.perform(.jump)
             }
         }
 
