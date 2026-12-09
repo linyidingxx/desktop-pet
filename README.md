@@ -1,6 +1,12 @@
 # DesktopPet
 
-macOS 桌面宠物（形象可自定义），核心功能：
+macOS 桌面宠物（形象可自定义）。
+
+![演示：右键唤出动作菜单、播放动作、弹出喝水提醒](docs/demo.gif)
+
+> 演示使用程序内置的占位小猫素材（不含任何版权角色画面）；换成自己的立绘见「放置你的宠物素材」。
+
+核心功能：
 
 - 宠物悬浮在桌面（无 Dock 图标、跨 Spaces、盖在全屏应用上方）
 - **健康提醒**：定时弹甘雨主题气泡提醒喝水 / 起身活动，支持「稍后提醒」
@@ -115,6 +121,8 @@ swift Tools/make_sprites.swift ~/Downloads/walk.gif \
 - 打日志：`swift run DesktopPet 2>&1 | tee /tmp/dp.log`，或 `log show --last 2m --info --predicate 'subsystem == "com.bayashi.desktop-pet"'`
 - 测试钩子（环境变量）：`DESKTOP_PET_OPEN_SETTINGS=1` 自动开设置；`DESKTOP_PET_TEST_SPEECH=1` 自动弹一句台词；
   `DESKTOP_PET_TEST_RING=1` 自动打开环形菜单；
-  `DESKTOP_PET_TEST_ACTION=cry|jump|walk|stretch` 触发对应动作
+  `DESKTOP_PET_TEST_ACTION=cry|jump|walk|stretch` 触发对应动作；
+  `DESKTOP_PET_ASSETS_DIR=<目录>` 临时指定素材目录（演示/测试用，不会读到本机自备素材）；
+  `DESKTOP_PET_TEST_DEMO=1` 自动播放演示序列（菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒），配合上面的素材目录可录出演示 GIF
 - 退出：`pkill -f DesktopPet`
 - 打包：`./build.sh` → `dist/DesktopPet.app`（已 ad-hoc 签名，可直接双击）

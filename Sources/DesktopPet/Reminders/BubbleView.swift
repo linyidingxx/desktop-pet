@@ -291,6 +291,12 @@ final class BubbleView: NSView {
         let w = CGFloat(image.width)
         let h = CGFloat(image.height)
         guard w > 20, h > 20 else { return nil }
+        // 近方形一般是圆形/头像型宠物（含程序生成的占位精灵），整张取正方形即可；
+        // 竖构图立绘才按人物脸部位置裁切。
+        if w / h > 0.9 {
+            let s = min(w, h)
+            return image.cropping(to: CGRect(x: (w - s) / 2, y: (h - s) / 2, width: s, height: s).integral)
+        }
         let side = min(w * 0.34, h * 0.34)
         let center = CGPoint(x: w * 0.445, y: h * 0.27)
         let rect = CGRect(x: center.x - side / 2, y: center.y - side / 2, width: side, height: side)

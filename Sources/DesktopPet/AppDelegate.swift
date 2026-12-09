@@ -117,6 +117,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.actionRing.show(centeredOn: self.petPanel.frame)
             }
         }
+        if env["DESKTOP_PET_TEST_DEMO"] == "1" {
+            // 演示时挪到右侧留出菜单空间（只改这一次的窗口位置，不写入保存位置）
+            let screen = ScreenGeometry.screen(containing: NSPoint(
+                x: petPanel.frame.midX, y: petPanel.frame.midY
+            ))
+            let size = petPanel.frame.size
+            petPanel.setFrameOrigin(NSPoint(
+                x: screen.visibleFrame.maxX - size.width - 110,
+                y: screen.visibleFrame.minY + 320
+            ))
+
+            // 录制演示 GIF 用的自动序列：菜单 → 走两步 → 伸懒腰 → 跳一跳 → 喝水提醒
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                guard let self else { return }
+                self.actionRing.show(centeredOn: self.petPanel.frame)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) { [weak self] in
+                guard let self else { return }
+                self.actionRing.hide(reason: "demo")
+                self.interaction.perform(.walk)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5.5) { [weak self] in
+                self?.interaction.perform(.stretch)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 7.4) { [weak self] in
+                self?.interaction.perform(.jump)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 9.2) { [weak self] in
+                self?.presentReminder(.drink)
+            }
+        }
 
         Log.app.info("launched")
     }
@@ -259,6 +290,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - 素材目录
 
     private func candidateAssetDirs() -> [URL] {
+        // 演示 / 测试时可以指定独立素材目录，避免用到本机自备素材
+        if let custom = ProcessInfo.processInfo.environment["DESKTOP_PET_ASSETS_DIR"],
+           !custom.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return [URL(fileURLWithPath: custom, isDirectory: true)]
+        }
         var dirs: [URL] = [store.assetsDirectory]
         if let resources = Bundle.main.resourceURL {
             dirs.append(resources.appendingPathComponent("Assets/ganyu", isDirectory: true))

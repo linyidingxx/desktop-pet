@@ -19,6 +19,8 @@ final class InteractionController: NSObject {
     private let fastMode = ProcessInfo.processInfo.environment["DESKTOP_PET_FAST_CHATTER"] == "1"
     private let forceSad = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_SAD"] == "1"
     private let forceSpeech = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_SPEECH"] == "1"
+    /// 录屏演示模式：不弹台词气泡，也不触发自发台词 / 冷落计时，画面更干净
+    private let demoMode = ProcessInfo.processInfo.environment["DESKTOP_PET_TEST_DEMO"] == "1"
 
     // MARK: - 台词库（全部取自《原神》甘雨官方角色语音）
 
@@ -191,7 +193,7 @@ final class InteractionController: NSObject {
     private func scheduleChatter() {
         chatterTimer?.invalidate()
         chatterTimer = nil
-        guard store.config.idleChatterEnabled else { return }
+        guard !demoMode, store.config.idleChatterEnabled else { return }
 
         let interval: TimeInterval
         if fastMode {
@@ -220,7 +222,7 @@ final class InteractionController: NSObject {
     private func scheduleSadTimer() {
         sadTimer?.invalidate()
         sadTimer = nil
-        guard !isSad else { return }
+        guard !demoMode, !isSad else { return }
 
         let interval: TimeInterval = fastMode
             ? 14
@@ -260,6 +262,7 @@ final class InteractionController: NSObject {
     // MARK: - 气泡
 
     private func showLine(_ text: String, autoDismiss: TimeInterval = 6) {
+        guard !demoMode else { return }
         guard !text.isEmpty, let panel = petPanel, panel.isVisible, let anchor = petAnchorFrame else { return }
         speech.show(text: text, near: anchor, autoDismiss: autoDismiss)
     }
