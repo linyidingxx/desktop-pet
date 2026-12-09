@@ -1,6 +1,7 @@
 # DesktopPet
 
 [![build](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/linyidingxx/desktop-pet)](https://github.com/linyidingxx/desktop-pet/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-lightgrey)
 
@@ -34,6 +35,10 @@ A macOS desktop pet with a customizable character.
 - Menu bar: today's water progress, next drink reminder, current weather; quick check-in / remind now / refresh weather; show-hide, pause reminders, settings, quit
 
 ## Quick start
+
+Prefer not to build it yourself? Download `DesktopPet-macOS.zip` from
+[Releases](https://github.com/linyidingxx/desktop-pet/releases/latest). After
+unzipping, right-click → Open the first time (the app is ad-hoc signed, not notarized).
 
 ```bash
 swift run DesktopPet           # run in development

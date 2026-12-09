@@ -1,6 +1,7 @@
 # DesktopPet
 
 [![build](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/linyidingxx/desktop-pet/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/linyidingxx/desktop-pet)](https://github.com/linyidingxx/desktop-pet/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-lightgrey)
 
@@ -34,6 +35,9 @@ macOS 桌面宠物（形象可自定义）。
 - 菜单栏：今日喝水进度、下次喝水提醒时间、当前天气，可快捷打卡 / 触发提醒 / 刷新天气；显示隐藏、暂停提醒、设置、退出
 
 ## 快速开始
+
+不想自己编译：到 [Releases](https://github.com/linyidingxx/desktop-pet/releases/latest) 下载 `DesktopPet-macOS.zip`，
+解压后首次打开需右键 → 打开（未公证的 ad-hoc 签名应用）。
 
 ```bash
 swift run DesktopPet           # 开发模式运行
